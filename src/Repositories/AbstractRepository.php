@@ -40,7 +40,7 @@ abstract class AbstractRepository {
 	 *
 	 * @return array|null An array of \WP_Post objects or null if no posts found or wrong post type
 	 */
-	public function findAll() {
+	public function find_all() {
 		// Return null if not found or wrong post type
 		if ( empty( $this->post_type ) ) {
 			return null;
@@ -80,7 +80,7 @@ abstract class AbstractRepository {
 		}
 
 		// Map data to post meta fields
-		$meta_data = $this->mapDataToMeta( $data );
+		$meta_data = $this->map_data_to_meta( $data );
 		foreach ( $meta_data as $key => $value ) {
 			\update_field( $key, $value, $post_id );
 		}
@@ -116,5 +116,5 @@ abstract class AbstractRepository {
 	 * @param array $data The data to map to post meta
 	 * @return array
 	 */
-	abstract protected function mapDataToMeta( $data );
+	abstract protected function map_data_to_meta( $data );
 }

@@ -27,7 +27,7 @@ class Validator {
 	 */
 	public function required( $field, $value, $message ) {
 		if ( empty( $value ) ) {
-			$this->addError( $field, $message );
+			$this->add_error( $field, $message );
 		}
 		return $this;
 	}
@@ -42,7 +42,7 @@ class Validator {
 	 */
 	public function email( $field, $value, $message ) {
 		if ( ! \is_email( $value ) ) {
-			$this->addError( $field, $message );
+			$this->add_error( $field, $message );
 		}
 
 		return $this;
@@ -57,9 +57,9 @@ class Validator {
 	 * @param string $message
 	 * @return Validator
 	 */
-	public function minLength( $field, $value, $length, $message ) {
+	public function min_length( $field, $value, $length, $message ) {
 		if ( strlen( $value ) < $length ) {
-			$this->addError( $field, $message );
+			$this->add_error( $field, $message );
 		}
 
 		return $this;
@@ -70,13 +70,13 @@ class Validator {
 	 *
 	 * @param string $field
 	 * @param mixed  $value
-	 * @param mixed  $otherValue
+	 * @param mixed  $other_value
 	 * @param string $message
 	 * @return Validator
 	 */
-	public function matches( $field, $value, $otherValue, $message ) {
-		if ( $value !== $otherValue ) {
-			$this->addError( $field, $message );
+	public function matches( $field, $value, $other_value, $message ) {
+		if ( $value !== $other_value ) {
+			$this->add_error( $field, $message );
 		}
 
 		return $this;
@@ -92,7 +92,7 @@ class Validator {
 	 */
 	public function checked( $field, $value, $message ) {
 		if ( ! $value ) {
-			$this->addError( $field, $message );
+			$this->add_error( $field, $message );
 		}
 
 		return $this;
@@ -109,7 +109,7 @@ class Validator {
 	 */
 	public function pattern( $field, $value, $pattern, $message ) {
 		if ( ! empty( $value ) && ! preg_match( $pattern, $value ) ) {
-			$this->addError( $field, $message );
+			$this->add_error( $field, $message );
 		}
 
 		return $this;
@@ -120,7 +120,7 @@ class Validator {
 	 *
 	 * @return array
 	 */
-	public function getErrors() {
+	public function get_errors() {
 		return $this->errors;
 	}
 
@@ -131,7 +131,7 @@ class Validator {
 	 * @param string $message The error message.
 	 * @return void
 	 */
-	private function addError( $field, $message ) {
+	private function add_error( $field, $message ) {
 		if ( ! isset( $this->errors[ $field ] ) ) {
 			$this->errors[ $field ] = $message;
 		}

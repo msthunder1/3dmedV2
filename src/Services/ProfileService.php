@@ -77,7 +77,7 @@ class ProfileService {
 
 		// Validate
 		$validator = new Validator();
-		$errors = $validator
+		$errors    = $validator
 			->required( 'company_name', $data['company_name'] ?? null, \__( 'Company name is required.', 'threedmed' ) )
 			->required( 'vat_number', $data['vat_number'] ?? null, \__( 'VAT number is required.', 'threedmed' ) )
 			->required( 'street', $data['street'] ?? null, \__( 'Street is required.', 'threedmed' ) )
@@ -88,15 +88,16 @@ class ProfileService {
 			->email( 'company_email', $data['company_email'] ?? null, \__( 'Company email is not valid.', 'threedmed' ) )
 			->required( 'rep_first_name', $data['rep_first_name'] ?? null, \__( 'First name is required.', 'threedmed' ) )
 			->required( 'rep_last_name', $data['rep_last_name'] ?? null, \__( 'Last name is required.', 'threedmed' ) )
+			// The rep_email field is disabled in the form, so it is not validated here.
 			// ->required( 'rep_email', $data['rep_email'] ?? null, \__( 'Email is required.', 'threedmed' ) )
-			->getErrors();
+			->get_errors();
 
 		// Password change (optional - only validate if provided)
 		if ( ! empty( $data['password'] ) ) {
 			$errors = $validator
-				->minLength( 'password', $data['password'], 8, \__( 'Password must be at least 8 characters.', 'threedmed' ) )
+				->min_length( 'password', $data['password'], 8, \__( 'Password must be at least 8 characters.', 'threedmed' ) )
 				->matches( 'password_confirm', $data['password'], $data['password_confirm'] ?? '', \__( 'Password confirmation does not match.', 'threedmed' ) )
-				->getErrors();
+				->get_errors();
 		}
 
 		if ( ! empty( $errors ) ) {

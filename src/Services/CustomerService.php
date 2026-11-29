@@ -15,15 +15,15 @@ class CustomerService {
 	/**
 	 * @var CustomerRepository
 	 */
-	protected $customerRepository;
+	protected $customer_repository;
 
 	/**
 	 * Constructor - dependency injection of the CustomerRepository
 	 *
-	 * @param CustomerRepository $customerRepository
+	 * @param CustomerRepository $customer_repository
 	 */
-	public function __construct( CustomerRepository $customerRepository ) {
-		$this->customerRepository = $customerRepository;
+	public function __construct( CustomerRepository $customer_repository ) {
+		$this->customer_repository = $customer_repository;
 	}
 
 	/**
@@ -56,11 +56,11 @@ class CustomerService {
 			->required( 'rep_phone', $data['rep_phone'] ?? null, \__( "Representative's phone is required.", 'threedmed' ) )
 			->pattern( 'rep_phone', $data['rep_phone'] ?? '', '/^[\d\s\+\-\(\)]+$/', \__( 'Phone must contain only numbers and +, -, spaces, parentheses.', 'threedmed' ) )
 			->required( 'password', $data['password'] ?? null, \__( 'Password is required.', 'threedmed' ) )
-			->minLength( 'password', $data['password'] ?? null, 8, \__( 'Password must be at least 8 characters.', 'threedmed' ) )
+			->min_length( 'password', $data['password'] ?? null, 8, \__( 'Password must be at least 8 characters.', 'threedmed' ) )
 			->required( 'password_confirm', $data['password_confirm'] ?? null, \__( 'Password confirmation is required.', 'threedmed' ) )
 			->matches( 'password_confirm', $data['password'] ?? '', $data['password_confirm'] ?? '', \__( 'Passwords do not match.', 'threedmed' ) )
 			->checked( 'terms_accepted', $data['terms_accepted'] ?? false, \__( 'You must accept the terms of use.', 'threedmed' ) )
-			->getErrors();
+			->get_errors();
 
 		if ( ! empty( $errors ) ) {
 			return array(
@@ -105,7 +105,7 @@ class CustomerService {
 		$data['post_title'] = $data['company_name'];
 
 		// Create customer post
-		$customer_id = $this->customerRepository->create( $data );
+		$customer_id = $this->customer_repository->create( $data );
 
 		if ( \is_wp_error( $customer_id ) ) {
 			// Rollback: delete the user we just created

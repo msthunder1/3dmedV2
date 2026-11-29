@@ -22,7 +22,7 @@ class CustomerRepository extends AbstractRepository {
 	 * @param array $data The data to map to post meta
 	 * @return array
 	 */
-	protected function mapDataToMeta( $data ) {
+	protected function map_data_to_meta( $data ) {
 		return array(
 			'ime_podjetja'     => $data['company_name'] ?? '',
 			'kratko_ime'       => $data['short_name'] ?? '',
@@ -69,6 +69,6 @@ class CustomerRepository extends AbstractRepository {
 	 * @return array
 	 */
 	public function map_data_to_meta_public( $data ) {
-		return $this->mapDataToMeta( $data );
+		return $this->map_data_to_meta( $data );
 	}
 }

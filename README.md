@@ -218,4 +218,4 @@ php vendor/bin/phpcbf --standard=WordPress src/
 
 Because the platform runs in Slovenian, ACF field names and post type slugs remain in Slovenian to match the business terminology (`stranke`, `narocila`, `fakture`, `ime_podjetja`, `davcna_stevilka`, etc.). English is used exclusively for class names, method names, and internal code.
 
-Form field keys (e.g. `company_name`, `rep_email`) are mapped to ACF field names in each Repository's `mapDataToMeta()` method, keeping the frontend clean and the storage backwards-compatible with the original theme's data structure.
+Form field keys (e.g. `company_name`, `rep_email`) are mapped to ACF field names in each Repository's `map_data_to_meta()` method, keeping the frontend clean and the storage backwards-compatible with the original theme's data structure.

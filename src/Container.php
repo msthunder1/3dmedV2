@@ -31,11 +31,11 @@ class Container {
 	 * Register a service
 	 *
 	 * @param string   $name     Service name.
-	 * @param callable $callable Factory function.
+	 * @param callable $factory Factory function.
 	 * @return void
 	 */
-	public function register( $name, $callable ) {
-		$this->services[ $name ] = $callable;
+	public function register( $name, $factory ) {
+		$this->services[ $name ] = $factory;
 	}
 
 	/**
