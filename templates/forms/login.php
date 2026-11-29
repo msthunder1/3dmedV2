@@ -8,9 +8,6 @@
 ?>
 
 <div class="login">
-	<h1 class="login__title">
-		<?php \esc_html_e( 'Login', 'threedmed' ); ?>
-	</h1>
 
 	<div class="login__messages" id="login-messages" role="alert" aria-live="polite"></div>
 

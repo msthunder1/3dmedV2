@@ -7,9 +7,6 @@
 ?>
 
 <div class="registration">
-	<h1 class="registration__title">
-		<?php \esc_html_e( 'New user registration', 'threedmed' ); ?>
-	</h1>
 
 	<div class="registration__messages" id="registration-messages" role="alert" aria-live="polite"></div>
 
@@ -154,11 +151,12 @@
 				printf(
 					\wp_kses(
 						/* translators: %s: link to terms of use page */
-						\__( 'I agree to the <a href="%s" target="_blank">terms of use</a>', 'threedmed' ),
+						\__( 'I agree to the <a href="%s" target="_blank" rel="noopener">terms of use</a>', 'threedmed' ),
 						array(
 							'a' => array(
 								'href'   => array(),
 								'target' => array(),
+								'rel'    => array(),
 							),
 						)
 					),
