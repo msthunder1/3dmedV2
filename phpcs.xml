@@ -2,10 +2,16 @@
 <ruleset name="ThreeDMed">
     <description>WordPress coding standards for 3D Med Theme</description>
 
-    <file>./src</file>
+    <file>.</file>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/libs/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+    <exclude-pattern>*/acf-json/*</exclude-pattern>
 
     <arg value="ps"/>
     <arg name="colors"/>
+    <arg name="extensions" value="php"/>
 
     <rule ref="WordPress-Extra">
         <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
