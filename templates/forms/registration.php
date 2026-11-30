@@ -160,7 +160,7 @@
 							),
 						)
 					),
-					\esc_url( \home_url( '/terms-of-use/' ) )
+					\esc_url( ThreeDMed\Config\Pages::get_page_url( ThreeDMed\Config\Pages::TERMS ) )
 				);
 				?>
 				<span class="required">*</span>

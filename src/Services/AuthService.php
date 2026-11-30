@@ -7,8 +7,18 @@
 
 namespace ThreeDMed\Services;
 
+use ThreeDMed\Config\Pages;
+
 class AuthService {
 
+	/**
+	 * Authenticates a user with the provided credentials.
+	 *
+	 * @param string $email User's email address.
+	 * @param string $password User's password.
+	 * @param bool $remember Whether to remember the user for future logins.
+	 * @return array Result of the authentication process.
+	 */
 	public function authenticate( $email, $password, $remember = false ) {
 
 		$credentials = array(
@@ -32,6 +42,12 @@ class AuthService {
 		);
 	}
 
+	/**
+	 * Gets the redirect URL based on the user's role.
+	 *
+	 * @param \WP_User $user The user object.
+	 * @return string The redirect URL.
+	 */
 	private function get_redirect_url( $user ) {
 		$roles = $user->roles[0] ?? '';
 
@@ -41,7 +57,7 @@ class AuthService {
 			case '3dmed_admin':
 				return \home_url( '' );
 			case '3dmed_stranka':
-				return \home_url( '/my-account/' );
+				return Pages::get_page_url( Pages::MY_ACCOUNT );
 			default:
 				return \home_url();
 		}

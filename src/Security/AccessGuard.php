@@ -8,6 +8,7 @@
 namespace ThreeDMed\Security;
 
 use ThreeDMed\Services\AccessService;
+use ThreeDMed\Config\Pages;
 
 /**
  * Redirects visitors who may not view a protected page and the admin area to the login page or home page based on their access level.
@@ -75,7 +76,7 @@ class AccessGuard {
 		}
 
 		if ( ! $this->access_service->is_logged_in() ) {
-			\wp_safe_redirect( \home_url( '/login/' ) );
+			\wp_safe_redirect( Pages::get_page_url( Pages::LOGIN ) );
 			exit;
 		}
 

@@ -231,10 +231,10 @@ function register_services( Container $container ) {
 			return new Security\AccessGuard(
 				$c->get( 'access_service' ),
 				array(
-					'my-account' => array( 'administrator', '3dmed_stranka' ),
+					Config\Pages::MY_ACCOUNT => array( 'administrator', '3dmed_stranka' ),
 				),
 				array(
-					'registration',
+					Config\Pages::REGISTRATION,
 				)
 			);
 		}
