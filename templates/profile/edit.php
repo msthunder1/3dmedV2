@@ -83,7 +83,7 @@ if ( ! isset( $profile ) || ! is_array( $profile ) ) {
 				</label>
 				<select id="country" name="country" class="js-choices" required>
 					<?php
-					$country_field = \acf_get_field( 'drzava' );
+					$country_field   = \acf_get_field( 'drzava' );
 					$current_country = $profile['country'] ?? '';
 					if ( ! empty( $country_field['choices'] ) ) {
 						foreach ( $country_field['choices'] as $value => $label ) {
